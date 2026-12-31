@@ -23,16 +23,12 @@ def make_table(lines: set, *, salt = None, passwords:dict = None):
 def set_from_file(file, *, lines: set=None):
     if lines is None:
         lines = set()
-    with open(file, "r") as file:
-        try:
-            for line in file:
-                lines.add(line.rstrip("\n"))  # strip off newline characters
-        except UnicodeDecodeError:
-            #print("UTF-8 non-complaint character detected, ignoring this password")
-            pass # ignore lines with non-complaint characters
-        except FileNotFoundError:
-            print("File disappeared between last check and now, exiting")
-            exit()
+    with open(file, "rb") as f:
+        for raw in f:
+            try:
+                lines.add(raw.rstrip(b"\r\n").decode("utf-8"))
+            except UnicodeDecodeError:
+                pass  # skip only this line
     return lines
 
 def check_file(filename):

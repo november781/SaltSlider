@@ -10,13 +10,12 @@ from random import randint
 filename = input("Enter the password list file name: ")
 if os.path.exists(filename):
     lines = list()
-    with open(filename, "r") as f:
-        try:
-            for line in f:
-                lines.append(line.rstrip("\n"))  # strip off newline characters
-        except UnicodeDecodeError:
-            #print("UTF-8 non-complaint character detected, ignoring this password")
-            pass # ignore lines with non-complaint characters
+    with open(filename, "rb") as f:
+        for raw in f:
+            try:
+                lines.append(raw.rstrip(b"\r\n").decode("utf-8"))
+            except UnicodeDecodeError:
+                pass # skip only this line
 
 else:
     print("File not found")
