@@ -1,6 +1,6 @@
 [project]
-name = "rainbowtable"
+name = "SaltSlider"
 version = "0.1.0"
-description = "Add your description here"
+description = "salted MD5/SHA-1 hash lookup tool"
 requires-python = ">=3.14"
 dependencies = []
