@@ -13,7 +13,7 @@ def make_table(lines: set, *, salt = None, passwords:dict = None):
             passwords[hashlib.sha1(password.encode()).hexdigest()] = (password, "Sha-1")
     else:
         for password in lines:
-            for i in range(len(password)):
+            for i in range(len(password) + 1):
                 candidate = password[:i] + salt + password[i:]
                 passwords[hashlib.md5(candidate.encode()).hexdigest()] = (password, "md5")
                 passwords[hashlib.sha1(candidate.encode()).hexdigest()] = (password, "Sha-1")

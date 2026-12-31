@@ -26,7 +26,7 @@ password = lines[randint(0, len(lines) - 1)]
 
 salt = input("Enter the salt to use in hashing this password: ")
 
-i = randint(0, len(password) - 1)
+i = randint(0, len(password))
 salted = password[:i] + salt + password[i:]
 
 print("The md5 hash of this password with the salt is: " + hashlib.md5(salted.encode()).hexdigest()
